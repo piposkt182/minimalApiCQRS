@@ -22,8 +22,8 @@ namespace DataAccess.Repositories
         {
             var user = await _ctx.Users.FirstOrDefaultAsync(x => x.Id == id);
             if (user == null) return;
-            
-            _ctx.Users.Remove(user); 
+
+            _ctx.Users.Remove(user);
             await _ctx.SaveChangesAsync();
         }
 
@@ -35,6 +35,11 @@ namespace DataAccess.Repositories
         public async Task<User> GetUserById(int id)
         {
             return await _ctx.Users.Include(u => u.Address).FirstOrDefaultAsync(u => u.Id == id);
+        }
+
+        public async Task<User> GetUserByEmail(string email)
+        {
+            return await _ctx.Users.Include(u => u.Address).FirstOrDefaultAsync(u => u.Email == email);
         }
 
         public async Task<User> UpdateUser(User user)

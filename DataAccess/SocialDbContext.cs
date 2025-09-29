@@ -53,21 +53,18 @@ namespace DataAccess
 
                 entity.Property(e => e.GenderId)
                       .IsRequired();
-            });
 
-            modelBuilder.Entity<User>(entity =>
-            {
                 entity.HasOne(u => u.Address)
-                      .WithOne() // 👈 ya no especificamos la navegación inversa
-                      .HasForeignKey<Address>(a => a.Id);
+                     .WithOne(a => a.User)
+                     .HasForeignKey<Address>(a => a.UserId); // 👈 la FK correcta
+
             });
 
             modelBuilder.Entity<Address>(entity =>
             {
                 entity.ToTable("Addresses");
                 entity.HasKey(a => a.Id);
-                entity.Property(a => a.Id).ValueGeneratedOnAdd(); // 
-                entity.HasOne(a => a.User).WithOne(u => u.Address).HasForeignKey<Address>(a => a.UserId);
+                entity.Property(a => a.Id).ValueGeneratedOnAdd();
             });
         }
     }
