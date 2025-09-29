@@ -212,5 +212,27 @@
         "StatusCode": 200
       }
     ]
+  },
+  {
+    "ContainingType": "MinimalApi.EndpointDefinitions.UserEndpointDefinition",
+    "Method": "LoginUser",
+    "RelativePath": "api/users/login",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "userLoginDto",
+        "Type": "MinimalApi.Dto.UserLoginDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Void",
+        "MediaTypes": [],
+        "StatusCode": 200
+      }
+    ]
   }
 ]

@@ -10,5 +10,6 @@ namespace Application.Abstractions
         Task<ICollection<User>> GetAllUsers();
         Task<User> GetUserById(int id);
         Task<User> UpdateUser(User user);
+        Task<User> GetUserByEmail(string email);
     }
 }

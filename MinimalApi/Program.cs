@@ -29,4 +29,7 @@ app.UseHttpsRedirection();
 app.RegisterEndpointDefinitions();
 app.RegisterUserEndpointDefinitions();
 
+app.UseAuthentication();
+app.UseAuthorization();
+
 app.Run();
