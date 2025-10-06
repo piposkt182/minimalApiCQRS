@@ -10,12 +10,27 @@ namespace DataAccess
         }
         public DbSet<Post> Posts { get; set; }
         public DbSet<User> Users { get; set; }
+        public DbSet<City> Cities { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
 
             // Configuración de Post
+            modelBuilder.Entity<Post>(entity =>
+            {
+                entity.ToTable("Posts"); // 👈 evita que sea "Posts"
+                entity.HasKey(e => e.Id);
+            });
+
+            // Configuración of City
+            modelBuilder.Entity<City>(entity =>
+            {
+                entity.ToTable("City"); 
+                entity.HasKey(e => e.Id);
+            });
+
+            // Configuración of city
             modelBuilder.Entity<Post>(entity =>
             {
                 entity.ToTable("Posts"); // 👈 evita que sea "Posts"

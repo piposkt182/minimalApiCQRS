@@ -28,6 +28,7 @@ app.UseHttpsRedirection();
 
 app.RegisterEndpointDefinitions();
 app.RegisterUserEndpointDefinitions();
+app.RegisterCityEndpointDefinitions();
 
 app.UseAuthentication();
 app.UseAuthorization();

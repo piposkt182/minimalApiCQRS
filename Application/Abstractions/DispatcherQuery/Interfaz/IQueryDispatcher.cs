@@ -1,0 +1,8 @@
+﻿
+namespace Application.Abstractions.DispatcherQuery.Interfaz
+{
+    public interface IQueryDispatcher
+    {
+        Task<TResult> DispatchAsync<TResult>(IQuery<TResult> query, CancellationToken cancellationToken = default);
+    }
+}
