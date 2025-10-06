@@ -13,7 +13,6 @@ namespace MinimalApi.EndpointDefinitions
     {
         public void RegisterUserEndpoint(WebApplication app)
         {
-
             var users = app.MapGroup("/api/users");
 
             users.MapGet("/", GetAllUsers);
@@ -44,14 +43,12 @@ namespace MinimalApi.EndpointDefinitions
             var users = await mediator.Send(query);
             return TypedResults.Ok(users);
         }
-
         private async Task<IResult> GetUserById(IMediator mediator, int id)
         {
             var query = new GetUserByIdQuery { Id = id};
             var user  = await mediator.Send(query);
             return TypedResults.Ok(user); 
         }
-
         private async Task<IResult> CreateUser(IMediator mediator, CreateUserDto dto)
         {
             var command = new CreateUserCommand {
@@ -68,14 +65,12 @@ namespace MinimalApi.EndpointDefinitions
             var userCreated = await mediator.Send(command);
             return TypedResults.Ok(userCreated);
         }
-
         private async Task<IResult> UpdateUser(IMediator mediator, User user)
         {
             var command = new UpdateUserCommand { User = user };
             var userUpdated = await mediator.Send(command);
             return TypedResults.Ok(userUpdated);
         }
-
         private async Task<IResult> DeleteUser(IMediator mediator, int id)
         {
             var command = new DeleteUserCommand { Id = id };

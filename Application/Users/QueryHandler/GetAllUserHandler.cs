@@ -5,7 +5,7 @@ using MediatR;
 
 namespace Application.Users.QueryHandler
 {
-    public class GetAllUserHandler : IRequestHandler<GetAllUserQuery, ICollection<User>>
+    public class GetAllUserHandler : IQueryHandler<GetAllUserQuery, ICollection<User>>
     {
         private readonly IUserRepository _userRepository;
         public GetAllUserHandler(IUserRepository userRepository)
@@ -13,7 +13,7 @@ namespace Application.Users.QueryHandler
             _userRepository = userRepository;
         }
 
-        public async Task<ICollection<User>> Handle(GetAllUserQuery request, CancellationToken cancellationToken)
+        public async Task<ICollection<User>> HandleAsync(GetAllUserQuery query, CancellationToken cancellationToken)
         {
             return await _userRepository.GetAllUsers();
         }
